@@ -100,8 +100,8 @@ void i2s_init(void)
     /* Write zeros to both left and right channel to initiate I2S TX */
     for (uint32_t i = 0; i < (HW_FIFO_SIZE / 2); i++)
     {
-        Cy_AudioTDM_WriteTxData(TDM_STRUCT0_TX, (uint32_t) 0);
-        Cy_AudioTDM_WriteTxData(TDM_STRUCT0_TX, (uint32_t) 0);
+        Cy_AudioTDM_WriteTxData(APP_TDM_TX_HW, (uint32_t) 0);
+        Cy_AudioTDM_WriteTxData(APP_TDM_TX_HW, (uint32_t) 0);
     }
 
     app_i2s_activate();
@@ -123,7 +123,7 @@ void i2s_tx_interrupt_handler(void)
     int16_t* i2s_tx_ptr = NULL;
 
     /* Get interrupt status and check for tigger interrupt and errors */
-    uint32_t intr_status = Cy_AudioTDM_GetTxInterruptStatusMasked(TDM_STRUCT0_TX);
+    uint32_t intr_status = Cy_AudioTDM_GetTxInterruptStatusMasked(APP_TDM_TX_HW);
 
     if(CY_TDM_INTR_TX_FIFO_TRIGGER & intr_status)
     {
@@ -149,7 +149,7 @@ void i2s_tx_interrupt_handler(void)
             i2s_tx_ptr = i2s_usb_buffer + (i2s_tx_frame_count * HW_FIFO_SIZE);
             for (uint32_t i = 0; i < HW_FIFO_SIZE; i++)
             {
-                Cy_AudioTDM_WriteTxData(TDM_STRUCT0_TX, (uint32_t) i2s_tx_ptr[i]);
+                Cy_AudioTDM_WriteTxData(APP_TDM_TX_HW, (uint32_t) i2s_tx_ptr[i]);
             }
 
             i2s_tx_frame_count ++;
@@ -170,7 +170,7 @@ void i2s_tx_interrupt_handler(void)
     }
 
     /* Clear all Tx I2S Interrupt */
-    Cy_AudioTDM_ClearTxInterrupt(TDM_STRUCT0_TX, CY_TDM_INTR_TX_MASK);
+    Cy_AudioTDM_ClearTxInterrupt(APP_TDM_TX_HW, CY_TDM_INTR_TX_MASK);
 }
 
 /* [] END OF FILE */

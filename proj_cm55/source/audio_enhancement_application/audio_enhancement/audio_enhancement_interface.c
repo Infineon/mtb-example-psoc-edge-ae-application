@@ -207,7 +207,7 @@ int ae_interface_init(int channels)
 
 int ae_interface_feed(void* audio_input, void* aec_buffer)
 {
-    cy_rslt_t result = CY_RSLT_SUCCESS;
+    ae_rslt_t result = AE_RSLT_SUCCESS;
 
     result = audio_enhancement_feed_input((int16_t*)audio_input, (int16_t*)aec_buffer);
 

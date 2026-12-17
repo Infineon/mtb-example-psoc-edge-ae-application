@@ -80,6 +80,20 @@ extern "C" {
 
 #define I2S_ISR_PRIORITY                  (2)
 
+/* TDM instance used for I2S playback. KIT_PSE846_EVAL_EPC2 routes the codec
+ * I2S pins to TDM1; all other kits use TDM0. */
+#if defined(TARGET_APP_KIT_PSE846_EVAL_EPC2) || defined(TARGET_KIT_PSE846_EVAL_EPC2)
+#define APP_TDM_HW                        TDM_STRUCT1
+#define APP_TDM_TX_HW                     TDM_STRUCT1_TX
+#define APP_TDM_TX_IRQ                    tdm_0_interrupts_tx_1_IRQn
+#define APP_TDM_CONFIG                    CYBSP_TDM_CONTROLLER_1_config
+#else
+#define APP_TDM_HW                        TDM_STRUCT0
+#define APP_TDM_TX_HW                     TDM_STRUCT0_TX
+#define APP_TDM_TX_IRQ                    tdm_0_interrupts_tx_0_IRQn
+#define APP_TDM_CONFIG                    CYBSP_TDM_CONTROLLER_0_config
+#endif
+
 
 
 /*******************************************************************************

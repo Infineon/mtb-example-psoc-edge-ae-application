@@ -24,7 +24,7 @@ This code example uses the Peripheral Driver Library (PDL) to interface with per
 
 ## Requirements
 
-- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.7 or later (tested with v3.8)
+- [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) v3.9 or later (tested with v3.9)
 - Board support package (BSP) minimum required version: 1.0.0
 - Programming language: C
 - Associated parts: All [PSOC&trade; Edge MCU](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm) parts
@@ -33,7 +33,7 @@ This code example uses the Peripheral Driver Library (PDL) to interface with per
 ## Supported toolchains (make variable 'TOOLCHAIN')
 
 - Arm&reg; Compiler v6.22 (`ARM`)
-- LLVM Embedded Toolchain for Arm&reg; v19.1.5 (`LLVM_ARM`) – Default value of `TOOLCHAIN`
+- Arm&reg; Toolchain for Embedded (ATfE) v22.1.0 (`LLVM_ARM`) – Default value of `TOOLCHAIN`
 
 
 ## Supported kits (make variable 'TARGET')
@@ -42,14 +42,16 @@ This code example uses the Peripheral Driver Library (PDL) to interface with per
 - [PSOC&trade; Edge E84 Evaluation Kit](https://www.infineon.com/KIT_PSE84_EVAL) (`KIT_PSE84_EVAL_EPC4`)
 - [PSOC&trade; Edge E84 AI Kit](https://www.infineon.com/KIT_PSE84_AI) (`KIT_PSE84_AI`)
 - [PSOC&trade; Edge E84 HMI Kit](https://www.infineon.com/KIT_PSE84_HMI) (`KIT_PSE84_HMI`)
+- [PSOC&trade; Edge E846 Evaluation Kit](https://www.infineon.com/KIT_PSE846_EVAL) (`KIT_PSE846_EVAL_EPC2`)
 
 ## Hardware setup
 
 This example uses the board's default configuration. See the kit user guide to ensure that the board is configured correctly.
 
-Ensure the following jumper and pin configuration on board.
+Ensure the following jumper and pin configuration on the board.
 - BOOT SW must be in the HIGH/ON position
-- J20 and J21 must be in the tristate/not connected (NC) position for the PSOC&trade; Edge E84 Evaluation Kit
+- J20 and J21 must be in the tristate/not connected (NC) position (for the PSOC&trade; Edge E84 Evaluation Kit)
+- All SW8 DIP switches in OFF position (for the PSOC&trade; Edge E846 Evaluation Kit)
 
 > **Note:** This hardware setup is not required for PSOC&trade; Edge E84 AI Kit (KIT_PSE84_AI).
 
@@ -69,7 +71,7 @@ Install a terminal emulator if you do not have one. Instructions in this documen
 
 Install Arm&reg; Compiler for Embedded version 6.22.  Note that an Arm&reg; account and license is required for the Arm&reg; compiler.  [Arm-Compiler](https://developer.arm.com/downloads/view/ACOMPE)
 
-Alternatively, install LLVM compiler which does not require a license. [LLVM](https://github.com/ARM-software/LLVM-embedded-toolchain-for-Arm/releases/tag/release-19.1.5)
+Alternatively, install the LLVM-based Arm&reg; Toolchain for Embedded (ATfE) v22.1.0, which does not require a license. [ATfE](https://github.com/arm/arm-toolchain/releases/tag/release-22.1.0-ATfE)
 
 Install the DEEPCRAFT&trade; Audio Enhancement Tech Pack to access the AFE Configurator tool.
 
@@ -83,10 +85,12 @@ For example: C:/Program Files/ArmCompilerforEmbedded6.22 <br>
 
 2. 	LLVM compiler <br>
 	CY_COMPILER_LLVM_ARM_DIR=[path to LLVM compiler location] <br>
-For example: C:/llvm/LLVM-ET-Arm-19.1.5-Windows-x86_64 <br>
+For example: C:/llvm/ATfE-22.1.0-Windows-x86_64 <br>
 
 
-## Operation in default mode - PSOC&trade; Edge E84 Evaluation Kit
+## Operation in default mode - PSOC&trade; Edge E84 Evaluation Kit and PSOC&trade; Edge E846 Evaluation Kit
+
+The following steps apply to both the PSOC&trade; Edge E84 Evaluation Kit and the PSOC&trade; Edge E846 Evaluation Kit.
 
 1. The default mode of this code example is *functional* mode. Ensure to set CONFIG_AE_MODE=FUNCTIONAL in common.mk.
 Refer [Using the code example](docs/using_the_code_example.md) and build/flash the firmware to the kit. After flashing, connect an additional USB cable to the 'Device USB' port of the kit
@@ -162,7 +166,7 @@ Application notes  | [AN235935](https://www.infineon.com/AN235935) – Getting s
 Code examples  | [Using ModusToolbox&trade;](https://github.com/Infineon/Code-Examples-for-ModusToolbox-Software) on GitHub
 Device documentation | [PSOC&trade; Edge MCU datasheets](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm#documents) <br> [PSOC&trade; Edge MCU reference manuals](https://www.infineon.com/products/microcontroller/32-bit-psoc-arm-cortex/32-bit-psoc-edge-arm#documents)
 Development kits | Select your kits from the [Evaluation board finder](https://www.infineon.com/cms/en/design-support/finder-selection-tools/product-finder/evaluation-board)
-Libraries  | [mtb-dsl-pse8xxgp](https://github.com/Infineon/mtb-dsl-pse8xxgp) – Device support library for PSE8XXGP <br> [retarget-io](https://github.com/Infineon/retarget-io) – Utility library to retarget STDIO messages to a UART port
+Libraries  | [mtb-dsl-pse8xxgp](https://github.com/Infineon/mtb-dsl-pse8xxgp) – Device support library for PSE8XXGP <br> [mtb-dsl-pse8x6](https://github.com/Infineon/mtb-dsl-pse8x6) – Device support library for PSE8X6 <br> [retarget-io](https://github.com/Infineon/retarget-io) – Utility library to retarget STDIO messages to a UART port
 Tools  | [ModusToolbox&trade;](https://www.infineon.com/modustoolbox) – ModusToolbox&trade; software is a collection of easy-to-use libraries and tools enabling rapid development with Infineon MCUs for applications ranging from wireless and cloud-connected systems, edge AI/ML, embedded sense and control, to wired USB connectivity using PSOC&trade; Industrial/IoT MCUs, AIROC&trade; Wi-Fi and Bluetooth&reg; connectivity devices, XMC&trade; Industrial MCUs, and EZ-USB&trade;/EZ-PD&trade; wired connectivity controllers. ModusToolbox&trade; incorporates a comprehensive set of BSPs, HAL, libraries, configuration tools, and provides support for industry-standard IDEs to fast-track your embedded application development
 
 <br>
@@ -190,6 +194,7 @@ Document title: *CE241960* - *PSOC&trade; Edge MCU: DEEPCRAFT&trade; Audio Enhan
  2.3.0   | Added support for custom DSNS model
  2.3.1   | ECO configurations update for KIT_PSE84_HMI
  2.3.2   | Updated the linker script to support LLVM ATfE v22.1.0
+ 2.4.0   | Added support for KIT_PSE846_EVAL_EPC2
 <br>
 
 

@@ -52,7 +52,7 @@ mtb_hal_i2c_cfg_t i2c_config =
 };
 
 const cy_stc_sysint_t i2s_isr_txcfg = {
-    .intrSrc = (IRQn_Type) tdm_0_interrupts_tx_0_IRQn,
+    .intrSrc = (IRQn_Type) APP_TDM_TX_IRQ,
     .intrPriority = I2S_ISR_PRIORITY,
 };
 
@@ -79,15 +79,15 @@ void app_i2s_init(void)
     NVIC_EnableIRQ(i2s_isr_txcfg.intrSrc);
 
     /* Initialize the I2S */
-    cy_en_tdm_status_t volatile return_status = Cy_AudioTDM_Init(TDM_STRUCT0, &CYBSP_TDM_CONTROLLER_0_config);
+    cy_en_tdm_status_t volatile return_status = Cy_AudioTDM_Init(APP_TDM_HW, &APP_TDM_CONFIG);
     if (CY_TDM_SUCCESS != return_status)
     {
         CY_ASSERT(0);
     }
 
     /* Clear TX interrupts */
-    Cy_AudioTDM_ClearTxInterrupt(TDM_STRUCT0_TX, CY_TDM_INTR_TX_MASK);
-    Cy_AudioTDM_SetTxInterruptMask(TDM_STRUCT0_TX, CY_TDM_INTR_TX_MASK);
+    Cy_AudioTDM_ClearTxInterrupt(APP_TDM_TX_HW, CY_TDM_INTR_TX_MASK);
+    Cy_AudioTDM_SetTxInterruptMask(APP_TDM_TX_HW, CY_TDM_INTR_TX_MASK);
 }
 
 /*******************************************************************************
@@ -180,9 +180,9 @@ void tlv_codec_i2c_init(void)
 void app_i2s_clear_tx_fifo(void)
 {
     /* To clear FIFO there is no direct way so Disable and Enable Tx, FIFO will be cleared as a side effect */
-    Cy_AudioI2S_DisableTx(TDM_STRUCT0_TX);
-    Cy_AudioI2S_EnableTx(TDM_STRUCT0_TX);
-    Cy_AudioI2S_DisableTx(TDM_STRUCT0_TX);
+    Cy_AudioI2S_DisableTx(APP_TDM_TX_HW);
+    Cy_AudioI2S_EnableTx(APP_TDM_TX_HW);
+    Cy_AudioI2S_DisableTx(APP_TDM_TX_HW);
 }
 
 /*******************************************************************************
@@ -200,7 +200,7 @@ void app_i2s_clear_tx_fifo(void)
 void app_i2s_activate(void)
 {
     /* Activate and enable I2S TX interrupts */
-    Cy_AudioTDM_ActivateTx(TDM_STRUCT0_TX);
+    Cy_AudioTDM_ActivateTx(APP_TDM_TX_HW);
 }
 
 /*******************************************************************************
@@ -218,11 +218,11 @@ void app_i2s_activate(void)
 void app_i2s_enable(void)
 {
     /* Clear TX interrupts */
-    Cy_AudioTDM_ClearTxInterrupt(TDM_STRUCT0_TX, CY_TDM_INTR_TX_MASK);
-    Cy_AudioTDM_SetTxInterruptMask(TDM_STRUCT0_TX, CY_TDM_INTR_TX_MASK);
+    Cy_AudioTDM_ClearTxInterrupt(APP_TDM_TX_HW, CY_TDM_INTR_TX_MASK);
+    Cy_AudioTDM_SetTxInterruptMask(APP_TDM_TX_HW, CY_TDM_INTR_TX_MASK);
 
     /* Start the I2S TX */
-    Cy_AudioTDM_EnableTx(TDM_STRUCT0_TX);
+    Cy_AudioTDM_EnableTx(APP_TDM_TX_HW);
 }
 
 /*******************************************************************************
@@ -240,5 +240,5 @@ void app_i2s_enable(void)
 void app_i2s_deactivate(void)
 {
     /* Deactivate and enable I2S TX interrupts */
-    Cy_AudioTDM_DeActivateTx(TDM_STRUCT0_TX);
+    Cy_AudioTDM_DeActivateTx(APP_TDM_TX_HW);
 }
